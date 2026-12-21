@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OC岛物语 · OC Island Life</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✿</span><div><b>OC岛物语</b><small>OC ISLAND LIFE</small></div></div>
+      <div class="world-status"><span id="season">☀ 夏日</span><span id="clock">08:00</span><span>第 <b id="day">1</b> 天</span></div>
+      <button class="icon-button" id="menu-btn" title="菜单">☰</button>
+    </header>
+    <section class="welcome-card"><div class="sun-mark">☀</div><div><b id="welcome-title">欢迎来到小岛！</b><p id="welcome-sub">海风正好，今天想做些什么？</p></div></section>
+    <aside class="left-tools">
+      <button class="tool active" data-panel="character"><span>☺</span>角色</button>
+      <button class="tool" data-panel="bag"><span>▣</span>背包</button>
+      <button class="tool" data-panel="quests"><span>✧</span>任务</button>
+      <button class="tool" data-panel="build"><span>⌂</span>建造</button>
+    </aside>
+    <div class="right-hint"><div class="mini-avatar">♡</div><div><b id="player-name-hud">小岛居民</b><small>岛民 · 新入住</small></div><button id="edit-character" class="tiny-edit">编辑</button></div>
+    <div class="interaction-hint" id="interaction-hint">靠近居民或物品，按 <kbd>E</kbd> 互动</div>
+    <div class="bottom-bar">
+      <div class="movement-help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span><kbd>Shift</kbd><span>奔跑</span><kbd>E</kbd><span>互动</span></div>
+      <div class="quick-actions"><button id="talk-btn">☏ 对话</button><button id="pickup-btn">＋ 拾取</button></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop hidden" id="modal-backdrop"><section class="panel" id="panel"></section></div>
+    <div class="dialogue hidden" id="dialogue"><div class="dialogue-name" id="dialogue-name">岛民</div><p id="dialogue-text"></p><button id="dialogue-next">继续　›</button></div>
+  </div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
